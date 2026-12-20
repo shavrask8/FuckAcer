@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms only for the tray icon -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- WPF's Fluent (Windows 11) theme is still marked experimental -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>design\FuckAcer.ico</ApplicationIcon>
+    <AssemblyName>FuckAcer</AssemblyName>
+    <Version>1.4.0</Version>
+    <Product>Fuck Acer</Product>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <SelfContained>false</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+    <!-- the installer is its own project in Installer\ -->
+    <Compile Remove="Installer\**;tools\**" />
+    <Page Remove="Installer\**;tools\**" />
+    <None Remove="Installer\**;tools\**" />
+    <EmbeddedResource Remove="Installer\**;tools\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <EmbeddedResource Include="design\FuckAcer.ico" LogicalName="icon.ico" />
+    <EmbeddedResource Include="lang\*.json" Exclude="lang\_keys.json" LogicalName="lang.%(Filename).json" />
+  </ItemGroup>
+
+</Project>

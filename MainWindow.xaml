@@ -1,0 +1,532 @@
+<Window x:Class="FuckAcer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fuck Acer" Width="940" Height="760" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen" ShowActivated="True"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" Typography.NumeralAlignment="Tabular">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- navigation, like the Settings app -->
+        <DockPanel Margin="12,12,8,12">
+            <Grid DockPanel.Dock="Top" Margin="6,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image x:Name="Logo" Width="40" Height="40" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <TextBlock Text="Fuck Acer" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="16" />
+                    <TextBlock x:Name="Model" Text=" " Style="{StaticResource Note}" />
+                </StackPanel>
+            </Grid>
+            <ListBox x:Name="Nav" Style="{StaticResource NavList}" SelectionChanged="Nav_SelectionChanged"
+                     AutomationProperties.Name="Розділи">
+                <ListBoxItem Tag="&#xE80F;" Content="Головна" IsSelected="True" />
+                <ListBoxItem Tag="&#xE9D2;" Content="Графіки" />
+                <ListBoxItem Tag="&#xEBAA;" Content="Батарея" />
+                <ListBoxItem Tag="&#xE945;" Content="Автоматика" />
+                <ListBoxItem Tag="&#xE90F;" Content="Обслуговування" />
+                <ListBoxItem Tag="&#xE713;" Content="Параметри" />
+            </ListBox>
+        </DockPanel>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Margin="28,18,28,6">
+                <TextBlock x:Name="PageTitle" Text="Головна" Style="{StaticResource TitleTextBlockStyle}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="Status" Style="{StaticResource Note}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <ToggleButton x:Name="HelpButton" Checked="Help_Click" Unchecked="Help_Click" AutomationProperties.Name="Підказки до всіх функцій" ToolTip="Підказки до всіх функцій">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE897;" FontSize="14" Margin="0,0,8,0" />
+                            <TextBlock Text="Підказки" />
+                        </StackPanel>
+                    </ToggleButton>
+                </StackPanel>
+            </Grid>
+
+            <!-- scrollbar always reserved: content doesn't shift sideways when it appears -->
+            <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Visible" Focusable="False">
+                <Grid Margin="28,8,24,28">
+
+                    <!-- HOME -->
+                    <StackPanel x:Name="HomePage">
+                        <Border Style="{StaticResource Card}" Padding="20,16,20,18">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="BatteryGlyph" Style="{StaticResource Glyph}" FontSize="32" Text="&#xEBAA;" Margin="0,0,16,0" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock x:Name="BatteryPct" Style="{StaticResource TitleLargeTextBlockStyle}" Text="—" />
+                                        <TextBlock x:Name="BatteryState" Text=" " Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                </Grid>
+                                <ProgressBar x:Name="BatteryBar" Margin="0,14,0,18" Minimum="0" Maximum="100" AutomationProperties.Name="Рівень заряду" />
+                                <UniformGrid Columns="4">
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="Від батареї" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="PowerValue" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                        <TextBlock x:Name="PowerNote" Text=" " Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock x:Name="EstimateLabel" Text="Залишок заряду" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="EstimateValue" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                        <TextBlock x:Name="EstimateNote" Text=" " Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,12,0">
+                                        <TextBlock Text="Процесор споживає" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="CpuPower" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                        <TextBlock Text="і від зарядки" Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Енергія в батареї" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="EnergyValue" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                        <TextBlock x:Name="EnergyNote" Text=" " Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <UniformGrid Columns="4" Margin="0,4,-4,0">
+                            <Border Style="{StaticResource Metric}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE950;" FontSize="16" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Процесор" Style="{StaticResource Note}" Margin="0,10,0,0" />
+                                    <TextBlock x:Name="CpuTemp" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Metric}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE7F4;" FontSize="16" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Відеокарта" Style="{StaticResource Note}" Margin="0,10,0,0" />
+                                    <TextBlock x:Name="GpuTemp" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Metric}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE9CA;" FontSize="16" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Кулери, об/хв" Style="{StaticResource Note}" Margin="0,10,0,0" />
+                                    <TextBlock x:Name="Fans" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Metric}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE9D9;" FontSize="16" HorizontalAlignment="Left" />
+                                    <TextBlock Text="Навантаження" Style="{StaticResource Note}" Margin="0,10,0,0" />
+                                    <TextBlock x:Name="Load" Style="{StaticResource SubtitleTextBlockStyle}" Text="—" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <TextBlock Text="Режим роботи" Style="{StaticResource Section}" />
+                        <StackPanel x:Name="ModeList" />
+                        <Border Style="{StaticResource SettingCard}" Margin="0,4,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE945;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Вимкнути турбо" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Процесор не піднімається вище базової частоти в будь-якому режимі: холодніше й тихіше, але повільніше" Style="{StaticResource Note}" />
+                                </StackPanel>
+                                <CheckBox x:Name="NoTurbo" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                          AutomationProperties.Name="Вимкнути турбо" Click="NoTurbo_Click" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}" Margin="0,4,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE950;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Ліміт потужності процесора" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center" />
+                                        <!-- experimental: a soft, software-only cap -->
+                                        <Border Margin="8,0,0,0" Padding="6,1,6,2" CornerRadius="4" VerticalAlignment="Center" Background="{DynamicResource AccentFillColorDefaultBrush}">
+                                            <TextBlock Text="БЕТА" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <TextBlock Text="Процесор не бере більше обраної потужності: програма сама знижує й піднімає його частоту" Style="{StaticResource Note}" />
+                                    <TextBlock x:Name="CapState" Style="{StaticResource Note}" Visibility="Collapsed" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0"
+                                               Text="Експериментальна функція. Справжній ліміт задається в регістрах процесора, і Windows не дає до них доступу, тому програма стежить за датчиком потужності й обмежує частоту. Межа м'яка: короткі сплески вище можливі. Вбудована графіка теж входить у цю цифру. При 6 Вт процесор під навантаженням працює приблизно на 1 ГГц." />
+                                </StackPanel>
+                                <ComboBox x:Name="CapBox" Grid.Column="2" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Ліміт потужності процесора" SelectionChanged="Cap_Changed" />
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="HelpHome" Style="{StaticResource Help}"
+                                   Text="Режим змінює ліміти потужності процесора, турбо, частоту екрана й енергозбереження Windows. Під назвою кожного режиму — скільки ноутбук протримається в ньому від повної батареї (з'являється, коли програма поміряє режим хоча б 3 хвилини від батареї). Перемикати можна й клавішами Fn+F або зі швидкої панелі в треї." />
+                    </StackPanel>
+
+                    <!-- CHARTS -->
+                    <StackPanel x:Name="ChartsPage" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource Help}" Margin="2,0,0,10"
+                                   Text="Остання година. Наведіть курсор на графік, щоб побачити значення в будь-який момент. Дані збираються, поки програма запущена (і в треї теж)." />
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,4">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="Температура, °C" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <StackPanel x:Name="TempLegend" Orientation="Horizontal" HorizontalAlignment="Right" />
+                                </DockPanel>
+                                <ContentControl x:Name="TempChartHost" Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,4">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <TextBlock Text="Потужність, Вт" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <StackPanel x:Name="PowerLegend" Orientation="Horizontal" HorizontalAlignment="Right" />
+                                </DockPanel>
+                                <ContentControl x:Name="PowerChartHost" Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Заряд батареї, %" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,0,0,8" />
+                                <ContentControl x:Name="ChargeChartHost" Focusable="False" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- BATTERY -->
+                    <StackPanel x:Name="BatteryPage" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Padding="20,16,20,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,32,0">
+                                    <TextBlock Text="Здоров'я батареї" Style="{StaticResource Note}" />
+                                    <TextBlock x:Name="HealthPct" Text="…" Style="{StaticResource TitleLargeTextBlockStyle}" />
+                                    <TextBlock x:Name="HealthWord" Text=" " Style="{StaticResource Note}" />
+                                </StackPanel>
+                                <UniformGrid Grid.Column="1" Columns="3" VerticalAlignment="Center">
+                                    <StackPanel>
+                                        <TextBlock Text="Ємність нової" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="DesignWh" Text="—" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Ємність зараз" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="FullWh" Text="—" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="Цикли заряду" Style="{StaticResource Note}" />
+                                        <TextBlock x:Name="Cycles" Text="—" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                    </StackPanel>
+                                </UniformGrid>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="BatteryMaker" Text=" " Style="{StaticResource Note}" Margin="4,6,0,0" />
+                        <TextBlock Style="{StaticResource Help}"
+                                   Text="Здоров'я — скільки енергії батарея вміщує зараз порівняно з новою. Нижче 80% час роботи помітно скорочується. Цикли цей ноутбук не повідомляє." />
+
+                        <TextBlock Text="Бережіння" Style="{StaticResource Section}" />
+                        <Border x:Name="LimitRow" Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xEBB4;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Заряджати лише до 80%" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Батарея зношується повільніше, якщо ноутбук постійно на зарядці" Style="{StaticResource Note}" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0"
+                                               Text="Це режим «здоров'я батареї» з прошивки Acer, той самий, що в Acer Care Center. Перед дорогою вимкніть його, щоб зарядити до 100%." />
+                                </StackPanel>
+                                <CheckBox x:Name="ChargeLimit" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                          AutomationProperties.Name="Заряджати лише до 80%" Click="ChargeLimit_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="UsbRow" Style="{StaticResource SettingCard}" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE88E;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="USB-заряджання вимкненого ноутбука" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Заряджати телефон через USB, коли ноутбук вимкнений або спить" Style="{StaticResource Note}" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0" Text="Команда прошивки Acer, та сама, що в Acer Quick Access. Щоб батарея ноутбука не сіла до нуля, заряджання зупиняється, коли її заряд падає нижче обраного порогу." />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ComboBox x:Name="UsbFloor" Width="150" Margin="0,0,16,0" AutomationProperties.Name="Поріг заряду батареї для USB-заряджання" SelectionChanged="Usb_Changed" />
+                                    <CheckBox x:Name="UsbOn" Style="{StaticResource ToggleSwitch}" AutomationProperties.Name="USB-заряджання вимкненого ноутбука" Click="Usb_Changed" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Скільки дає кожен режим" Style="{StaticResource Section}" />
+                        <Border Style="{StaticResource Card}" Padding="16,8">
+                            <StackPanel x:Name="ModeStatsList" />
+                        </Border>
+                        <TextBlock Style="{StaticResource Help}"
+                                   Text="Програма сама міряє середнє споживання в кожному режимі, поки ноутбук працює від батареї, і рахує, на скільки вистачить повного заряду. Що довше користуєтеся режимом, то точніша цифра." />
+                    </StackPanel>
+
+                    <!-- AUTOMATION -->
+                    <StackPanel x:Name="AutoPage" Visibility="Collapsed">
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE83E;" Margin="2,0,18,0" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Text="Режим від зарядки" Style="{StaticResource BodyTextBlockStyle}" />
+                                        <TextBlock Text="Сам перемикається, коли вставляєте чи виймаєте зарядку" Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="AutoPower" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                              AutomationProperties.Name="Режим від зарядки" Click="AutoPower_Click" />
+                                </Grid>
+                                <Grid x:Name="AutoPowerModes" Margin="38,12,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Від мережі" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="AcMode" Grid.Column="1" Width="220" Margin="0,0,0,6" DisplayMemberPath="Name"
+                                              AutomationProperties.Name="Режим від мережі" SelectionChanged="AutoModes_Changed" />
+                                    <TextBlock Grid.Row="1" Text="Від батареї" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="DcMode" Grid.Row="1" Grid.Column="1" Width="220" DisplayMemberPath="Name"
+                                              AutomationProperties.Name="Режим від батареї" SelectionChanged="AutoModes_Changed" />
+                                </Grid>
+                                <TextBlock Style="{StaticResource Help}" Margin="38,6,0,0"
+                                           Text="Наприклад: від мережі — «Збалансований», від батареї — «Економія». Вручну обраний режим діє, доки не зміниться живлення." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingCard}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xEBA2;" Margin="2,0,18,0" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Text="Рятувальний режим" Style="{StaticResource BodyTextBlockStyle}" />
+                                        <TextBlock Text="Коли батарея сідає — вмикається Ультра-економія" Style="{StaticResource Note}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="Rescue" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                              AutomationProperties.Name="Рятувальний режим" Click="Rescue_Click" />
+                                </Grid>
+                                <Grid x:Name="RescueLevelRow" Margin="38,12,0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Вмикати при заряді" VerticalAlignment="Center" />
+                                    <ComboBox x:Name="RescueLevel" Grid.Column="1" Width="220" AutomationProperties.Name="Поріг рятувального режиму"
+                                              SelectionChanged="RescueLevel_Changed" />
+                                </Grid>
+                                <TextBlock Style="{StaticResource Help}" Margin="38,6,0,0"
+                                           Text="Спрацьовує один раз за розряд і лише від батареї. Коли вставите зарядку, режим повернеться (або ввімкнеться режим від зарядки, якщо він увімкнений)." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- CARE (what Acer Care Center does) -->
+                    <StackPanel x:Name="CarePage" Visibility="Collapsed">
+                        <TextBlock Text="Система" Style="{StaticResource Section}" Margin="2,0,0,8" />
+                        <Border Style="{StaticResource Card}" Padding="20,14">
+                            <Grid x:Name="SysInfo">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Диски" Style="{StaticResource Section}" />
+                        <StackPanel x:Name="DiskList" />
+                        <TextBlock Style="{StaticResource Help}"
+                                   Text="Стан диска повідомляє сам диск. «Знос» — скільки ресурсу запису SSD вже витрачено: до 100% диск має працювати нормально." />
+
+                        <TextBlock Text="Очищення" Style="{StaticResource Section}" />
+                        <Border Style="{StaticResource Card}" Padding="16,8,16,14">
+                            <StackPanel>
+                                <StackPanel x:Name="JunkList" />
+                                <DockPanel Margin="0,10,0,0">
+                                    <Button x:Name="CleanButton" DockPanel.Dock="Right" Content="Очистити" Style="{StaticResource AccentButtonStyle}" Click="Clean_Click" MinWidth="120" />
+                                    <TextBlock x:Name="CleanStatus" Style="{StaticResource Note}" VerticalAlignment="Center" Text="Рахую…" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="Пам'ять" Style="{StaticResource Section}" />
+                        <Border Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xEEA0;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Перевірка оперативної пам'яті" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Засіб Windows перевірить пам'ять під час перезапуску (10–20 хвилин)" Style="{StaticResource Note}" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0" Text="Варто запустити, якщо ноутбук зависає чи показує синій екран. Результат Windows покаже після входу." />
+                                </StackPanel>
+                                <Button Grid.Column="2" Content="Перевірити…" VerticalAlignment="Center" Click="MemTest_Click" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- SETTINGS -->
+                    <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
+                        <Border Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xF2B7;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Мова" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Мова програми; застосовується після перезапуску" Style="{StaticResource Note}" />
+                                </StackPanel>
+                                <ComboBox x:Name="Lang" Grid.Column="2" Width="180" VerticalAlignment="Center" AutomationProperties.Name="Мова" SelectionChanged="Lang_Changed" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE793;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Захист очей" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Менше синього світла: екран тепліший, очі втомлюються менше ввечері" Style="{StaticResource Note}" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0" Text="Як Acer Bluelight Shield. Не вмикайте разом з «Нічним освітленням» Windows: ефекти складуться." />
+                                </StackPanel>
+                                <ComboBox x:Name="Blue" Grid.Column="2" Width="150" VerticalAlignment="Center" AutomationProperties.Name="Захист очей" SelectionChanged="Blue_Changed" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE7E8;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Запускати разом з Windows" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Стартує у треї й повертає обраний режим" Style="{StaticResource Note}" />
+                                </StackPanel>
+                                <CheckBox x:Name="Autostart" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                          AutomationProperties.Name="Запускати разом з Windows" Click="Autostart_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE765;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Перемикати режими клавішами Fn+F" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Кожне натискання — наступний режим" Style="{StaticResource Note}" />
+                                </StackPanel>
+                                <CheckBox x:Name="FnF" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                          AutomationProperties.Name="Перемикати режими клавішами Fn+F" Click="FnF_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="AcerRow" Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE713;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Вимкнути служби Acer для Fn+F" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Щоб Acer не перебивав режим після Fn+F" Style="{StaticResource Note}" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0"
+                                               Text="Вимикає Acer Quick Access і Acer System Monitor: вони теж ловлять Fn+F і перемикають свій режим. Під час видалення Fuck Acer служби вмикаються самі." />
+                                </StackPanel>
+                                <CheckBox x:Name="AcerOff" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                          AutomationProperties.Name="Вимкнути служби Acer" Click="AcerOff_Click" />
+                            </Grid>
+                        </Border>
+                        <Border x:Name="AcerRestRow" Style="{StaticResource SettingCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE713;" Margin="2,0,18,0" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Text="Вимкнути решту служб Acer" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Acer Sense і Care Center: Fuck Acer уже робить їхню роботу" Style="{StaticResource Note}" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0"
+                                               Text="Вимикає Acer Care Center, Device Info, Experience Zone і Acer Service. Після цього Acer Sense і Care Center не працюватимуть, а ноутбук менше витрачає ресурсів. Увімкнути назад можна тут же; під час видалення Fuck Acer служби вмикаються самі." />
+                                </StackPanel>
+                                <CheckBox x:Name="AcerRestOff" Grid.Column="2" Style="{StaticResource ToggleSwitch}"
+                                          AutomationProperties.Name="Вимкнути решту служб Acer" Click="AcerRestOff_Click" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingCard}" Padding="16,14,16,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE9D9;" Margin="2,2,18,0" VerticalAlignment="Top" />
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Показники в треї" Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock Text="Кожен — окрема іконка з числом і кольоровою позначкою; «Усі показники» — одна іконка, що при наведенні показує все" Style="{StaticResource Note}" TextWrapping="Wrap" TextTrimming="None" />
+                                    <TextBlock Style="{StaticResource Help}" Margin="0,4,0,0"
+                                               Text="Лівий клік по головній іконці відкриває швидку панель, правий — меню. Наведи на іконку «Усі показники», щоб побачити всі числа разом. Увімкнені іконки програма сама виводить на панель задач." />
+                                    <StackPanel x:Name="TrayOptions" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

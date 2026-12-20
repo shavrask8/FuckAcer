@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- WPF's Fluent (Windows 11) theme is still marked experimental -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <ApplicationManifest>setup.manifest</ApplicationManifest>
+    <ApplicationIcon>..\design\FuckAcer.ico</ApplicationIcon>
+    <AssemblyName>Fuck Acer Setup</AssemblyName>
+    <RootNamespace>FuckAcerSetup</RootNamespace>
+    <Version>1.4.0</Version>
+    <Product>Fuck Acer</Product>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <SelfContained>false</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <!-- the app itself: publish FuckAcer.csproj to ..\publish first (build.ps1 does both) -->
+    <EmbeddedResource Include="..\publish\FuckAcer.exe" LogicalName="app.exe" />
+    <EmbeddedResource Include="..\design\FuckAcer.ico" LogicalName="icon.ico" />
+    <!-- same translations and preferences as the app -->
+    <EmbeddedResource Include="..\lang\*.json" Exclude="..\lang\_keys.json" LogicalName="lang.%(Filename).json" />
+    <Compile Include="..\Loc.cs" Link="Loc.cs" />
+    <Compile Include="..\Prefs.cs" Link="Prefs.cs" />
+  </ItemGroup>
+
+</Project>
