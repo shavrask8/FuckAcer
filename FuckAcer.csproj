@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -14,7 +14,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>design\FuckAcer.ico</ApplicationIcon>
     <AssemblyName>FuckAcer</AssemblyName>
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <Product>Fuck Acer</Product>
     <PublishSingleFile>true</PublishSingleFile>
     <PublishReadyToRun>true</PublishReadyToRun>

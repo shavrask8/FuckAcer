@@ -10,6 +10,7 @@ Unofficial. Not affiliated with or endorsed by Acer. It doesn't touch the BIOS, 
   <img src="screenshots/automation.png" width="49%" alt="Automation: mode on AC and battery, low-battery rescue">
   <img src="screenshots/settings.png" width="49%" alt="Settings: language, Fn+F, Acer services, tray metrics">
 </p>
+<p><img src="screenshots/tray-panel.png" alt="Quick panel from the tray: modes and readings"></p>
 
 ## What it does
 - **Power modes**: Ultra, Eco, Quiet, Balanced, Performance. They're built on Windows power settings and the power-mode overlay, so Intel DTT follows them. There's a turbo-off toggle, and the **Fn+F** mode key works without Acer Quick Access.
